@@ -15,8 +15,7 @@ export const metadata: Metadata = {
  *
  * Rewritten 2026-12-23 from founder-approved text. It has to be true for people
  * on the 1.2.x apps as well as 2.0, and matches what the backend stores today.
- * Change later: once "forget a memory" erases text in production, update the
- * Memories paragraph; once 2.0 is in both stores, add the 18-and-over line.
+ * Change later: once 2.0 is in both stores, add the 18-and-over line.
  * Counsel review is still pending (MAR-672).
  */
 export default function SakhaPrivacyPage() {
@@ -82,8 +81,10 @@ export default function SakhaPrivacyPage() {
 
       <h2 data-reveal="up">Memories</h2>
       <p>
-        You can turn memory off, or tell Sakha to forget a memory. A forgotten memory is no longer shown or used,
-        but its stored text remains until you delete your account.
+        You can turn memory off, or tell Sakha to forget a memory. Forgetting a memory, or replacing it with a
+        newer one, erases its old text from our server, though backup copies can remain for a time. Memories
+        forgotten before 23 December 2026 are hidden, but their text remains until you delete your account.
+        Forgetting every memory does not clear the themes and patterns Sakha has picked up from your chats.
       </p>
 
       <h2 data-reveal="up">Deleting your data</h2>
