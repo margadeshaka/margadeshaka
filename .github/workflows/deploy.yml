@@ -128,6 +128,8 @@ jobs:
           projectId: margadeshaka-af4de
           target: ${{ env.TARGET }}
           channelId: live
+          # firebase-tools 16 needs Node 22; this job runs Node 20.
+          firebaseToolsVersion: '15'
 
       - name: Summary
         run: |
