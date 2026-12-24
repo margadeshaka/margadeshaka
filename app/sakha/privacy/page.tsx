@@ -20,12 +20,12 @@ export const metadata: Metadata = {
  */
 export default function SakhaPrivacyPage() {
   return (
-    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="December 23, 2026">
+    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="December 24, 2026">
       <p>
         Sakha is a wellness companion app by Margadeshaka. It is not a medical or mental health service, and it
         does not replace professional care. You need an account to chat with Sakha.
       </p>
-      <p className="text-white/55 text-sm">First published: June 2026. Last updated: 23 December 2026.</p>
+      <p className="text-white/55 text-sm">First published: June 2026. Last updated: 24 December 2026.</p>
 
       <h2 data-reveal="up">What we collect</h2>
       <ul>
@@ -76,7 +76,7 @@ export default function SakhaPrivacyPage() {
       <h2 data-reveal="up">Safety</h2>
       <p>
         Our server checks messages for signs of crisis so that the app can show help. If a message suggests you
-        may be in crisis, we keep a safety record with the words that triggered it, but not the full message.
+        may be in crisis, we keep a safety record with the words that triggered it, but not the full message. Our team also gets an automatic alert. The alert does not contain your message, but it can be linked to your account. Nobody watches chats live, and Sakha is not an emergency service.
       </p>
 
       <h2 data-reveal="up">Memories</h2>
@@ -98,6 +98,10 @@ export default function SakhaPrivacyPage() {
       <h2 data-reveal="up">Your choices and contact</h2>
       <p>
         To ask for a copy of your data, or with any privacy question, email{' '}
+        <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
+      </p>
+      <p>
+        To make a complaint about your data, write to our Grievance Officer, at{' '}
         <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
       </p>
 
