@@ -1,4 +1,4 @@
-import { company } from '../lib/company';
+import { company, sakhaStore } from '../lib/company';
 import { ROUTES, blogPost, absolute } from '../lib/routes';
 
 // Defensive trim — an env var piped in from a shell or a CI secret can carry a
@@ -98,7 +98,6 @@ export default function SEOStructuredData({ breadcrumbs, article, blog }: SEOStr
     // The organisation's own profiles. LinkedIn and Instagram are the two
     // Google most reliably surfaces in a knowledge panel, so both belong here.
     sameAs: [
-      company.web.sakha,
       company.web.linkedin,
       company.web.instagram,
       company.web.twitter,
@@ -113,9 +112,10 @@ export default function SEOStructuredData({ breadcrumbs, article, blog }: SEOStr
     description:
       'AI companion for emotional clarity: daily check-ins and reflection, relationship guidance, and emotionally aware coaching.',
     applicationCategory: 'LifestyleApplication',
-    operatingSystem: 'Web, iOS, Android',
+    operatingSystem: 'iOS, Android',
     provider: { '@id': `${baseUrl}#organization` },
-    url: company.web.sakha,
+    url: sakhaStore.appStore,
+    downloadUrl: [sakhaStore.appStore, sakhaStore.playStore],
   };
 
   const dronacharyaData = {
@@ -155,7 +155,7 @@ export default function SEOStructuredData({ breadcrumbs, article, blog }: SEOStr
         name: 'What is Sakha?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Sakha is an AI companion for emotional clarity. It gets to know who you are and provides emotionally aware coaching and personalized guidance on relationships and decisions. Available in beta on iOS, Android, and at sakha.live.',
+          text: 'Sakha is an AI companion for emotional clarity. It gets to know who you are and provides emotionally aware coaching and personalized guidance on relationships and decisions. Available on iOS and Android.',
         },
       },
       {

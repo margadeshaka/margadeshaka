@@ -3,14 +3,14 @@ import Link from 'next/link';
 import CredentialRow from '../components/CredentialRow';
 import SEOStructuredData from '../components/SEOStructuredData';
 import { company } from '../lib/company';
+import { pageMetadata } from '../lib/metadata';
 import { ROUTES } from '../lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Compliance & Legal',
-  description:
-    'Margadeshaka AI Private Limited — corporate identity, DPIIT Startup India recognition, trademark, and registered office. CIN U85499PB2025PTC063772.',
-  alternates: { canonical: ROUTES.compliance },
-};
+export const metadata: Metadata = pageMetadata(
+  'Compliance & Legal',
+  'Margadeshaka AI Private Limited — corporate identity, DPIIT Startup India recognition, trademark, and registered office. CIN U85499PB2025PTC063772.',
+  ROUTES.compliance,
+);
 
 const ShieldIcon = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -212,7 +212,7 @@ export default function CompliancePage() {
 
           {/* Company identity */}
           <Section heading="Company identity" id="company" rd={1}>
-            <div className="glass-elevated" style={{ padding: '8px 28px' }}>
+            <dl className="glass-elevated" style={{ margin: 0, padding: '8px 28px' }}>
               <CredentialRow label="Legal name" value={c.legalNameTitleCase} />
               <CredentialRow label="Entity type" value={c.entityType} />
               <CredentialRow label="Jurisdiction" value={c.jurisdiction} />
@@ -220,7 +220,7 @@ export default function CompliancePage() {
               <CredentialRow label="CIN" value={c.cin} mono note="Public record" />
               <CredentialRow label="PAN" value={c.pan} mono note="Public record" />
               <CredentialRow label="TAN" value={c.tan} mono note="Public record" />
-            </div>
+            </dl>
             <div className="flex flex-wrap gap-2.5 mt-5">
               <a
                 href={c.incorporationCertUrl}
@@ -245,10 +245,10 @@ export default function CompliancePage() {
 
           {/* Trademark */}
           <Section heading="Trademark" id="trademark" rd={2}>
-            <div className="glass" style={{ padding: '8px 28px' }}>
+            <dl className="glass" style={{ margin: 0, padding: '8px 28px' }}>
               <CredentialRow label="Mark" value={`${c.trademark.mark}${c.trademark.symbol}`} />
               <CredentialRow label="Status" value={c.trademark.statusHuman} />
-            </div>
+            </dl>
             <p
               className="mt-4 text-[14px] text-white/60"
               style={{ lineHeight: 1.65 }}

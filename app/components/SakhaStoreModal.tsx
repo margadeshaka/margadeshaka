@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { sakhaStore } from '../lib/company';
 import { SAKHA_OPEN_EVENT } from '../lib/sakha';
 import { Apple, GooglePlay } from './icons';
@@ -54,6 +54,7 @@ function StoreBadge({
 
 export default function SakhaStoreModal() {
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -65,14 +66,31 @@ export default function SakhaStoreModal() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Tab') return;
+      // Keep Tab inside the dialog.
+      const items = dialogRef.current?.querySelectorAll<HTMLElement>('button, a[href]');
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = dialogRef.current?.contains(document.activeElement);
+      if (e.shiftKey && (!inside || document.activeElement === first)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
+    const opener = document.activeElement as HTMLElement | null;
+    dialogRef.current?.querySelector('button')?.focus();
     // Keep the page behind the overlay from scrolling.
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
+      opener?.focus();
     };
   }, [open]);
 
@@ -82,6 +100,7 @@ export default function SakhaStoreModal() {
 
   return (
     <div
+      ref={dialogRef}
       className="sakha-modal-overlay"
       onClick={close}
       role="dialog"

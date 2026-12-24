@@ -21,7 +21,7 @@ export default function SakhaLegalNav({ current }: SakhaLegalNavProps) {
   const others = LINKS.filter((link) => link.key !== current);
   return (
     <nav aria-label="Sakha legal pages" className="mt-10 pt-7 border-t border-white/[0.08]">
-      <p className="text-white/45 text-xs uppercase tracking-wide mb-3">Related Sakha pages</p>
+      <p className="text-white/55 text-xs uppercase tracking-wide mb-3">Related Sakha pages</p>
       <ul className="flex flex-wrap gap-x-6 gap-y-2">
         {others.map((link) => (
           <li key={link.key}>
