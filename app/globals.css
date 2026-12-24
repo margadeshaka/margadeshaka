@@ -1641,7 +1641,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 @media (min-width: 720px) {
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 }
-.footer-col h4 {
+.footer-col h2 {
+  font-family: var(--font-body);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.16em;

@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import LegalLayout from '../../components/LegalLayout';
 import SakhaLegalNav from '../../components/SakhaLegalNav';
+import { pageMetadata } from '../../lib/metadata';
 import { ROUTES } from '../../lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Delete Your Sakha Account',
-  description:
-    'How to permanently delete your Sakha account and data — in the app or by email — and what is deleted, kept, and for how long.',
-  alternates: { canonical: ROUTES.sakhaDeleteAccount },
-};
+export const metadata: Metadata = pageMetadata(
+  'Delete Your Sakha Account',
+  'How to permanently delete your Sakha account and data — in the app or by email — and what is deleted, kept, and for how long.',
+  ROUTES.sakhaDeleteAccount,
+);
 
 /**
  * Sakha's account-deletion page — required by Google Play's Data safety form
