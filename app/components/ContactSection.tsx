@@ -22,7 +22,7 @@ export default function ContactSection() {
 
       <div className="container-narrow contact-orb-inner">
         <span className="eyebrow" data-reveal="up">Say hello</span>
-        <h2 className="contact-orb-title" data-reveal="up" style={{ '--rd': 1 } as React.CSSProperties}>
+        <h2 className="contact-orb-title reveal-display" data-reveal="up" style={{ '--rd': 1 } as React.CSSProperties}>
           Let&rsquo;s Start a <span className="gold-text">Conversation</span>
         </h2>
         <p className="contact-orb-sub" data-reveal="up" style={{ '--rd': 2 } as React.CSSProperties}>
