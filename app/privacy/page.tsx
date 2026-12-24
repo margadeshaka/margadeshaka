@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import LegalLayout from '../components/LegalLayout';
+import { pageMetadata } from '../lib/metadata';
 import { ROUTES } from '../lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Margadeshaka privacy policy: what data we collect, how we use it, and your rights.',
-  alternates: { canonical: ROUTES.privacy },
-};
+export const metadata: Metadata = pageMetadata(
+  'Privacy Policy',
+  'Margadeshaka privacy policy: what data we collect, how we use it, and your rights.',
+  ROUTES.privacy,
+);
 
 export default function PrivacyPage() {
   return (
