@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalLayout from '../components/LegalLayout';
 import { company } from '../lib/company';
+import { pageMetadata } from '../lib/metadata';
 import { ROUTES } from '../lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Margadeshaka terms of service for using our website and products.',
-  alternates: { canonical: ROUTES.terms },
-};
+export const metadata: Metadata = pageMetadata(
+  'Terms of Service',
+  'Margadeshaka terms of service for using our website and products.',
+  ROUTES.terms,
+);
 
 export default function TermsPage() {
   return (

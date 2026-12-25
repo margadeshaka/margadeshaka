@@ -58,7 +58,7 @@ export default function TeamSection() {
       <div className="container">
         <div className="team-head">
           <span className="eyebrow" data-reveal="up">Our Team</span>
-          <h2 className="team-title" data-reveal="up" style={{ '--rd': 1 } as React.CSSProperties}>
+          <h2 className="team-title reveal-display" data-reveal="up" style={{ '--rd': 1 } as React.CSSProperties}>
             The People Behind <span className="gold-text">Sakha</span>
           </h2>
           <p className="team-sub" data-reveal="up" style={{ '--rd': 2 } as React.CSSProperties}>

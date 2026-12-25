@@ -117,7 +117,7 @@ export default function ProductsSection() {
         </div>
         <div className="sakha-editorial-copy">
           <span className="sakha-editorial-label" data-reveal="up">MEET SAKHA</span>
-          <h2 className="sakha-editorial-heading" data-reveal="up" style={{ '--rd': 1 } as React.CSSProperties}>
+          <h2 className="sakha-editorial-heading reveal-display" data-reveal="up" style={{ '--rd': 1 } as React.CSSProperties}>
             Clarity begins here.
           </h2>
           <p className="sakha-editorial-lead" data-reveal="up" style={{ '--rd': 2 } as React.CSSProperties}>
@@ -131,6 +131,7 @@ export default function ProductsSection() {
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto' }}>
           <h2
+            className="reveal-display"
             data-reveal="up"
             style={{
               fontSize: 'clamp(30px, 4.2vw, 46px)',
