@@ -3487,7 +3487,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
    it did before this system existed — content can never be stuck hidden.
 
    Vocabulary (the attribute VALUE picks the effect):
-     up    — rise 26px + fade. Only for elements with no transform or
+     up    — rise (by weight, see --reveal-rise) + fade. Only for elements with no transform or
              transition behaviour of their own: the umbrella rule below owns
              their `transition` shorthand permanently, which would break
              hovers on anything interactive (the MAR-537 cascade lesson).
@@ -3516,8 +3516,27 @@ html.reveal-ready [data-reveal='fade'],
 html.reveal-ready [data-reveal='scale'],
 html.reveal-ready [data-reveal='stage'],
 html.reveal-ready [data-reveal='deck'] {
-  transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+  /* Weight of the entrance. Restated here so nothing inherits an ancestor's. */
+  --reveal-rise: 24px;
+  --reveal-move: 640ms;
+  --reveal-fade: 420ms;
+  /* The fade lands before the movement does, and the movement overshoots a
+     little, so content settles instead of sliding to a dead stop (MAR-551). */
+  transition: opacity var(--reveal-fade) var(--ease-out),
+              transform var(--reveal-move) cubic-bezier(0.34, 1.3, 0.64, 1);
   transition-delay: calc(var(--rd, 0) * 90ms);
+}
+/* Small labels move less and settle sooner; display type travels further. */
+html.reveal-ready .eyebrow[data-reveal],
+html.reveal-ready .sakha-editorial-label[data-reveal] {
+  --reveal-rise: 12px;
+  --reveal-move: 460ms;
+  --reveal-fade: 300ms;
+}
+html.reveal-ready .reveal-display[data-reveal] {
+  --reveal-rise: 36px;
+  --reveal-move: 860ms;
+  --reveal-fade: 560ms;
 }
 html.reveal-ready [data-reveal='up']:not(.is-visible),
 html.reveal-ready [data-reveal='fade']:not(.is-visible),
@@ -3526,7 +3545,7 @@ html.reveal-ready [data-reveal='stage']:not(.is-visible),
 html.reveal-ready [data-reveal='deck']:not(.is-visible) {
   opacity: 0;
 }
-html.reveal-ready [data-reveal='up']:not(.is-visible) { transform: translateY(26px); }
+html.reveal-ready [data-reveal='up']:not(.is-visible) { transform: translateY(var(--reveal-rise)); }
 html.reveal-ready [data-reveal='scale']:not(.is-visible) { transform: scale(0.94); }
 
 /* stage — convo cards pop in after the showcase itself has faded up. */
