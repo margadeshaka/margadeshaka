@@ -12,63 +12,59 @@ export const metadata: Metadata = pageMetadata(
 
 /**
  * Sakha's own terms of service, distinct from the corporate /terms page.
- *
- * Ported verbatim (same sections and wording) from the last published text in
- * margadeshaka/sakha-web-app at src/features/legal/Terms.tsx (main, commit
- * 92c8fae, 2026-06-27 — the only version that ever existed on any branch).
- * See app/sakha/privacy/page.tsx for the provenance note and the sibling
- * "now factually wrong" list.
+ * One text shared with the iOS and Android apps. Publish only once 2.0 is in
+ * both stores: the age limit is not true for the 1.2.x apps.
  */
 export default function SakhaTermsPage() {
   return (
-    <LegalLayout title="Sakha Terms of Service" path={ROUTES.sakhaTerms} lastUpdated="June 2026">
-      <p>Please read these terms carefully before using Sakha.</p>
+    <LegalLayout title="Sakha Terms of Service" path={ROUTES.sakhaTerms} lastUpdated="January 2027">
+      <h2 data-reveal="up">1. Who we are</h2>
+      <p>Sakha is provided by Margadeshaka AI Private Limited, a company in India (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By using Sakha you agree to these Terms. If you don&apos;t agree, please don&apos;t use it. For Sakha, these Terms apply over our general website terms where the two differ.</p>
 
-      <h2 data-reveal="up">Acceptance of terms</h2>
-      <p>By using Sakha, you agree to these Terms of Service. If you do not agree, please do not use the app.</p>
+      <h2 data-reveal="up">2. Age</h2>
+      <p>You must be 18 or older to use Sakha.</p>
 
-      <h2 data-reveal="up">What Sakha is</h2>
-      <p>
-        Sakha is an AI companion offering emotional support and Vedic astrology guidance for reflection and
-        personal growth.
-      </p>
-      <p>Sakha is provided for informational and self-reflection purposes only.</p>
+      <h2 data-reveal="up">3. What Sakha is</h2>
+      <p>Sakha is an AI companion for reflection and emotional support, including guidance based on Vedic astrology. Astrology guidance is for reflection only. It is not a prediction or a promise about what will happen.</p>
 
-      <h2 data-reveal="up">Not professional advice</h2>
-      <p>
-        Sakha is not a substitute for professional medical, mental-health, legal, or financial advice. Do not use
-        Sakha to diagnose, treat, or manage any medical or psychological condition.
-      </p>
-      <p>
-        Always seek the advice of a qualified professional with any questions about your health or wellbeing. If
-        you are in crisis, contact a licensed professional or emergency services.
-      </p>
+      <h2 data-reveal="up">4. What Sakha is not</h2>
+      <p>Sakha is not a doctor, therapist, lawyer or financial adviser, and it does not diagnose or treat any condition. Don&apos;t rely on it for medical, mental health, legal or money decisions. Sakha is not an emergency service. If you or someone else may be in danger, contact local emergency services or a crisis helpline.</p>
 
-      <h2 data-reveal="up">Your responsibilities</h2>
-      <p>You agree to provide accurate information and to use Sakha lawfully and respectfully.</p>
-      <p>You are responsible for keeping your account credentials secure.</p>
+      <h2 data-reveal="up">5. AI replies</h2>
+      <p>Replies are written by AI. Google&apos;s Vertex AI service helps write them. They can be wrong, incomplete or unsuitable, and they are not reviewed by a person before you see them. Use your own judgment. You can report a reply from inside the app.</p>
 
-      <h2 data-reveal="up">Content &amp; AI responses</h2>
-      <p>
-        AI responses are generated automatically and may be inaccurate or incomplete. Use your own judgment before
-        acting on any guidance.
-      </p>
-      <p>
-        You retain ownership of the content you submit; you grant us a limited license to process it to provide
-        the service.
-      </p>
+      <h2 data-reveal="up">6. Your account</h2>
+      <p>Give accurate information and keep your sign-in details safe. You are responsible for what happens on your account. Tell us if you think someone else is using it.</p>
 
-      <h2 data-reveal="up">Limitation of liability</h2>
-      <p>
-        Sakha is provided &quot;as is&quot; without warranties of any kind. To the maximum extent permitted by
-        law, we are not liable for any decisions made based on guidance from the app.
-      </p>
+      <h2 data-reveal="up">7. Acceptable use</h2>
+      <p>Don&apos;t use Sakha to break the law, to harm or harass anyone, or to produce harmful or misleading content. Don&apos;t try to break, copy, scrape or reverse engineer the service, or resell it.</p>
 
-      <h2 data-reveal="up">Changes &amp; contact</h2>
-      <p>We may update these terms from time to time. Continued use after changes constitutes acceptance.</p>
-      <p>
-        Questions? Contact <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
-      </p>
+      <h2 data-reveal="up">8. Your content</h2>
+      <p>What you write stays yours. You allow us to store and process it only as needed to run Sakha, as described in the Privacy Policy.</p>
+
+      <h2 data-reveal="up">9. Our content</h2>
+      <p>The Sakha app, name, logo and software belong to us. You may use the app for your own personal use.</p>
+
+      <h2 data-reveal="up">10. Price</h2>
+      <p>Sakha is currently free. If we add paid plans, we will show the price and terms before you pay anything.</p>
+
+      <h2 data-reveal="up">11. Ending your use</h2>
+      <p>You can stop at any time and delete your account in the app. We may limit or close an account that breaks these Terms or puts others at risk.</p>
+
+      <h2 data-reveal="up">12. No warranty</h2>
+      <p>Sakha is provided &ldquo;as is&rdquo;. We don&apos;t promise that it will always be available or free of errors, or that replies will be accurate.</p>
+
+      <h2 data-reveal="up">13. Limit of liability</h2>
+      <p>You use Sakha at your own risk. As far as the law allows, we take no responsibility and pay no compensation for any loss or harm from using Sakha or relying on its replies. Nothing here limits any right or liability that the law does not allow to be limited.</p>
+
+      <h2 data-reveal="up">14. Law and disputes</h2>
+      <p>The laws of India apply. The courts of Mohali, Punjab, India handle disputes, unless consumer protection law gives you the right to go elsewhere.</p>
+
+      <h2 data-reveal="up">15. Changes</h2>
+      <p>We may update these Terms. We will tell you about important changes in the app or by email. If you keep using Sakha after that, you accept the new Terms.</p>
+
+      <h2 data-reveal="up">16. Contact</h2>
+      <p><a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a></p>
 
       <SakhaLegalNav current="terms" />
     </LegalLayout>

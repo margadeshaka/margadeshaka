@@ -15,17 +15,19 @@ export const metadata: Metadata = pageMetadata(
  *
  * Rewritten 2026-12-23 from founder-approved text. It has to be true for people
  * on the 1.2.x apps as well as 2.0, and matches what the backend stores today.
- * Change later: once 2.0 is in both stores, add the 18-and-over line.
  * Counsel review is still pending (MAR-672).
  */
 export default function SakhaPrivacyPage() {
   return (
-    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="December 24, 2026">
+    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="January 2027">
       <p>
         Sakha is a wellness companion app by Margadeshaka. It is not a medical or mental health service, and it
         does not replace professional care. You need an account to chat with Sakha.
       </p>
-      <p className="text-white/55 text-sm">First published: June 2026. Last updated: 24 December 2026.</p>
+      <p className="text-white/55 text-sm">First published: June 2026. Last updated: January 2027.</p>
+
+      <h2 data-reveal="up">Who can use Sakha</h2>
+      <p>Sakha 2.0 is for people aged 18 and over.</p>
 
       <h2 data-reveal="up">What we collect</h2>
       <ul>

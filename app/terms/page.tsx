@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import LegalLayout from '../components/LegalLayout';
 import { company } from '../lib/company';
 import { pageMetadata } from '../lib/metadata';
@@ -12,7 +13,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service" path={ROUTES.terms} lastUpdated="May 7, 2026">
+    <LegalLayout title="Terms of Service" path={ROUTES.terms} lastUpdated="January 2027">
       <p>
         These terms govern your use of <a href="https://margadeshaka.com">margadeshaka.com</a> and our
         products (Sakha and Dronacharya). By using any of these services, you agree to these terms.
@@ -29,6 +30,10 @@ export default function TermsPage() {
         You must be at least 13 years old (or the age of digital consent in your jurisdiction) to use our
         services. By signing up, you confirm that you meet this requirement and that the information you
         provide is accurate.
+      </p>
+      <p>
+        Sakha is only for people aged 18 and over. The <Link href={ROUTES.sakhaTerms}>Sakha Terms of Service</Link>{' '}
+        also apply to Sakha, and apply over these terms where the two differ.
       </p>
 
       <h2 data-reveal="up">3. Your Account</h2>
@@ -69,7 +74,7 @@ export default function TermsPage() {
 
       <h2 data-reveal="up">7. Beta and Pre-release Products</h2>
       <p>
-        Some of our products (currently Sakha) are in beta. Beta features may be unstable, change without
+        Some of our products or features may be in beta. Beta features may be unstable, change without
         notice, or be discontinued. Use them with reasonable expectations.
       </p>
 
