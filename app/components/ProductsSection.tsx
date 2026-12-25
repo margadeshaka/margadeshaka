@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import SakhaCta from './SakhaCta';
+import SakhaStoreBadges from './SakhaStoreBadges';
 import ReflectDeck from './ReflectDeck';
 import SakhaSprout from './SakhaSprout';
 import { ArrowRight } from './icons';
@@ -300,6 +301,9 @@ export default function ProductsSection() {
           <SakhaCta className="btn btn-primary">
             Start Your Journey with Sakha <ArrowRight />
           </SakhaCta>
+        </div>
+        <div data-reveal="up" style={{ marginTop: 22, '--rd': 2 } as React.CSSProperties}>
+          <SakhaStoreBadges className="sakha-home-badges" />
         </div>
       </div>
     </section>

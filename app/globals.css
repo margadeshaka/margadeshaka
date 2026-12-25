@@ -2748,6 +2748,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
  * centres that column in the modal rather than letting it span the full width.
  */
 .sakha-modal-badges { display: grid; justify-content: center; gap: 14px; }
+/* Home page: side by side, wrapping to a stack on a narrow phone. */
+.sakha-home-badges { display: flex; flex-wrap: wrap; }
 /*
  * Official store badges — deliberate deviation from the handoff.
  *
