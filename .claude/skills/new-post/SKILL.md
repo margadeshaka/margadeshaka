@@ -77,7 +77,7 @@ npm run verify:hosting
 
 Then run the `a11y-reviewer` agent on `git diff` (new heading levels, the cover `alt`,
 contrast of any new quote styling). Fix findings before continuing. **Do not use the
-Playwright suite as a gate** — `smoke.spec.ts` and `accessibility.spec.ts` still assert
+Playwright suite as a gate** — `accessibility.spec.ts` and others still assert
 chakra-era selectors and fail for reasons unrelated to the post. Do not run `npm run lint`
 (no ESLint config; it hangs — the `trap-guard` hook blocks it).
 
