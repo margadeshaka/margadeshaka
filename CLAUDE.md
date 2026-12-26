@@ -120,14 +120,14 @@ Playwright config: `playwright.config.ts`; tests in `tests/`, helpers in `tests/
 
 | File | Coverage |
 |------|----------|
-| `smoke.spec.ts` | Page loads, basic rendering |
+| `smoke.spec.ts` | Page loads, navigation, no cut-off content from 320px up |
 | `basic-functionality.spec.ts` | Core interactions |
 | `accessibility.spec.ts` | axe-core accessibility audit |
 | `performance.spec.ts` | Load time and perf metrics |
 | `visual-regression.spec.ts` | Screenshot comparisons (no baselines committed) |
 | `chakra-navigation.spec.ts`, `audio-interaction.spec.ts` | **Entirely legacy** — written for the chakra experience |
 
-**Stale-test warning:** the whole suite predates the redesign, not just the two chakra files. `tests/utils/test-helpers.ts` (`waitForPageReady`) waits for `img[alt="Sudarshan Chakra"]` or a `canvas` — neither exists on the live site; `smoke.spec.ts` asserts `#section-N` ids (live ids are `#products`/`#team`/`#contact`). Treat such failures as pre-existing drift, not regressions from your change, and don't "fix" live markup to satisfy a stale assertion.
+**Stale-test warning:** `smoke.spec.ts` and `tests/utils/test-helpers.ts` match the current site; a failure there is real. The other specs still predate the redesign, not just the two chakra files. Treat their failures as pre-existing drift, not regressions from your change, and don't "fix" live markup to satisfy a stale assertion.
 
 ## Environment Variables
 
