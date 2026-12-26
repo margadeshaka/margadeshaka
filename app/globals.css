@@ -1410,6 +1410,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   white-space: nowrap;
 }
 .btn-sm { padding: 10px 18px; font-size: 13px; }
+/* Lets a long label take a second line when the row is narrower than the
+   button (320px phones). No effect while the label fits on one line. */
+.btn-wrap { white-space: normal; text-wrap: balance; }
+.btn-wrap > svg { flex: none; }
 
 .btn-primary {
   background: linear-gradient(90deg, #EAB308 0%, #FFC864 50%, #EAB308 100%);
@@ -1599,6 +1603,12 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   .navbar-brand { gap: 7px; }
   .navbar-actions { gap: 7px; }
   .navbar-mobile-links { padding-left: 14px; padding-right: 14px; }
+}
+/* At 320px the row above is still 16px too wide, which pushed the toggle past
+   the screen edge. */
+@media (max-width: 339px) {
+  .navbar-inner { gap: 6px; }
+  .navbar-actions .btn-sm { padding-left: 11px; padding-right: 11px; }
 }
 .navbar-links a {
   color: rgb(var(--fg-rgb) / max(0.72, var(--fg-a-min)));

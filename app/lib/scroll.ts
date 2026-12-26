@@ -37,8 +37,10 @@ export function smoothScrollTo(targetY: number, duration = DURATION) {
 export function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (!el) return false;
-  const nav = document.querySelector('.navbar') as HTMLElement | null;
-  const offset = (nav ? nav.offsetHeight : 64) + 18;
+  // The bar itself, not `.navbar`: that also contains the phone menu, which is
+  // still open when one of its links is tapped, so its height would be counted.
+  const bar = document.querySelector('.navbar-inner') as HTMLElement | null;
+  const offset = (bar ? bar.offsetHeight : 64) + 18;
   const y = el.getBoundingClientRect().top + window.scrollY - offset;
   smoothScrollTo(Math.max(0, y));
   return true;

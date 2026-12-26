@@ -202,7 +202,7 @@ export default function CompliancePage() {
                 href={c.dpiit.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm btn-wrap"
               >
                 Verify on {c.dpiit.verifyLabel} <ExternalIcon />
               </a>
@@ -234,7 +234,7 @@ export default function CompliancePage() {
                 href={c.mcaVerifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm btn-wrap"
               >
                 {/* Reads the label from company.ts, which already held the
                     handoff-matching text and was going unused. */}
@@ -261,7 +261,7 @@ export default function CompliancePage() {
 
           {/* Registered office */}
           <Section heading="Registered office" id="address" rd={3}>
-            <div className="glass" style={{ padding: 32 }}>
+            <div className="glass p-[20px] min-[360px]:p-[32px]">
               <address
                 className="not-italic text-white/85"
                 style={{ lineHeight: 1.8, fontSize: 16 }}
@@ -286,7 +286,7 @@ export default function CompliancePage() {
                   >
                     General enquiries
                   </div>
-                  <a href={`mailto:${c.contact.email}`} className="text-brand-gold hover:text-brand-gold-light">
+                  <a href={`mailto:${c.contact.email}`} className="text-brand-gold hover:text-brand-gold-light break-words">
                     {c.contact.email}
                   </a>
                 </div>
@@ -297,7 +297,7 @@ export default function CompliancePage() {
                   >
                     Security disclosure
                   </div>
-                  <a href={`mailto:${c.contact.securityEmail}`} className="text-brand-gold hover:text-brand-gold-light">
+                  <a href={`mailto:${c.contact.securityEmail}`} className="text-brand-gold hover:text-brand-gold-light break-words">
                     {c.contact.securityEmail}
                   </a>
                 </div>
