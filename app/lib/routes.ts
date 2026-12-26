@@ -50,6 +50,9 @@ export const ROUTES = {
   sakhaPrivacy: '/sakha/privacy/',
   sakhaTerms: '/sakha/terms/',
   sakhaDeleteAccount: '/sakha/delete-account/',
+  // Sakha's published crisis protocol: what the app does when a message
+  // suggests suicide or self-harm.
+  sakhaSafety: '/sakha/safety/',
 } as const;
 
 /** Canonical path for a single blog post. */
