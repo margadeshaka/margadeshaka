@@ -47,8 +47,8 @@ export default function SakhaTermsPage() {
 
       <h2 data-reveal="up">10. Subscriptions</h2>
       <p>
-        Your first 30 days with Sakha are free. After that, you need a Sakha Premium subscription to send new
-        messages. You can still read and erase your past chapters and memories, and crisis helplines never need a
+        Sakha is free for your first 30 days. If you joined before subscriptions began, your 30 days start on the
+        day they began. After the 30 days, you need a Sakha Premium subscription to send new messages. You can still read and erase your past chapters and memories, and crisis helplines never need a
         subscription.
       </p>
       <p>
@@ -84,7 +84,15 @@ export default function SakhaTermsPage() {
       <p>We may update these Terms. We will tell you about important changes in the app or by email. If you keep using Sakha after that, you accept the new Terms.</p>
 
       <h2 data-reveal="up">16. Contact</h2>
-      <p><a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a></p>
+      <p>
+        Sakha is provided by Margadeshaka AI Private Limited. Registered office: Flat 1403, T-7, Sushma Grande,
+        Zirakpur, Rajpura, Mohali, 140603, Punjab, India.
+      </p>
+      <p>
+        Grievance Officer: Hitesh Gupta. Email:{' '}
+        <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
+      </p>
+      <p>We acknowledge a complaint within 48 hours and aim to resolve it within one month.</p>
 
       <SakhaLegalNav current="terms" />
     </LegalLayout>
