@@ -68,11 +68,11 @@ export const company = {
   },
 
   // Grievance Officer — named on the Sakha privacy page (SPDI Rules 2011 r.5(9),
-  // Consumer Protection (E-Commerce) Rules 2020 r.4(4)). The name is the founder's
-  // to give. While it starts with "[", a production build refuses to run (see
-  // app/sakha/privacy/page.tsx), so the placeholder cannot reach margadeshaka.com.
+  // Consumer Protection (E-Commerce) Rules 2020 r.4(4)). Name given by the
+  // founder on 2026-12-26. If it is ever set back to a "[placeholder]", a production
+  // build refuses to run (see app/sakha/privacy/page.tsx).
   grievanceOfficer: {
-    name: '[GRIEVANCE OFFICER NAME]' as string,
+    name: 'Hitesh Gupta' as string,
     designation: 'Grievance Officer',
     email: 'contact@margadeshaka.com',
   },
