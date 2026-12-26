@@ -21,7 +21,7 @@ export default function LegalLayout({ title, lastUpdated, path, children }: Lega
         <div className="container-prose">
           <Link
             href={ROUTES.home}
-            className="inline-flex items-center gap-2 text-brand-gold text-sm mb-8 hover:text-brand-gold-light transition-colors"
+            className="inline-flex items-center gap-2 text-brand-gold text-sm py-1 mb-7 hover:text-brand-gold-light transition-colors"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M19 12H5M12 19l-7-7 7-7" />

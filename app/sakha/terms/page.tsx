@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import LegalLayout from '../../components/LegalLayout';
 import SakhaLegalNav from '../../components/SakhaLegalNav';
+import { pageMetadata } from '../../lib/metadata';
 import { ROUTES } from '../../lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Sakha Terms of Service',
-  description: 'Terms of Service for using Sakha, the AI wellness companion app by Margadeshaka.',
-  alternates: { canonical: ROUTES.sakhaTerms },
-};
+export const metadata: Metadata = pageMetadata(
+  'Sakha Terms of Service',
+  'Terms of Service for using Sakha, the AI wellness companion app by Margadeshaka.',
+  ROUTES.sakhaTerms,
+);
 
 /**
  * Sakha's own terms of service, distinct from the corporate /terms page.

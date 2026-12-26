@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import LegalLayout from '../../components/LegalLayout';
 import SakhaLegalNav from '../../components/SakhaLegalNav';
+import { pageMetadata } from '../../lib/metadata';
 import { ROUTES } from '../../lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Sakha Privacy Policy',
-  description:
-    "Privacy policy for Sakha, the AI wellness companion app by Margadeshaka: what we collect, how it's used, and your choices.",
-  alternates: { canonical: ROUTES.sakhaPrivacy },
-};
+export const metadata: Metadata = pageMetadata(
+  'Sakha Privacy Policy',
+  "Privacy policy for Sakha, the AI wellness companion app by Margadeshaka: what we collect, how it's used, and your choices.",
+  ROUTES.sakhaPrivacy,
+);
 
 /**
  * Sakha's own privacy policy, distinct from the corporate /privacy page.
