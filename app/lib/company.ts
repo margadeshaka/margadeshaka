@@ -67,6 +67,16 @@ export const company = {
     securityEmail: 'contact@margadeshaka.com',
   },
 
+  // Grievance Officer — named on the Sakha privacy page (SPDI Rules 2011 r.5(9),
+  // Consumer Protection (E-Commerce) Rules 2020 r.4(4)). Name given by the
+  // founder on 2026-12-26. If it is ever set back to a "[placeholder]", a production
+  // build refuses to run (see app/sakha/privacy/page.tsx).
+  grievanceOfficer: {
+    name: 'Hitesh Gupta' as string,
+    designation: 'Grievance Officer',
+    email: 'contact@margadeshaka.com',
+  },
+
   // Founder
   founder: {
     name: 'Hitesh Gupta',

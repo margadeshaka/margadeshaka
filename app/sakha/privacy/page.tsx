@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import LegalLayout from '../../components/LegalLayout';
 import SakhaLegalNav from '../../components/SakhaLegalNav';
+import { company } from '../../lib/company';
 import { pageMetadata } from '../../lib/metadata';
 import { ROUTES } from '../../lib/routes';
 
@@ -9,6 +10,14 @@ export const metadata: Metadata = pageMetadata(
   "Privacy policy for Sakha, the AI wellness companion app by Margadeshaka: what we collect, how it's used, and your choices.",
   ROUTES.sakhaPrivacy,
 );
+
+const officer = company.grievanceOfficer;
+
+// The officer's name is a placeholder until the founder gives it. Staging may show
+// the placeholder; a production build must not.
+if (officer.name.startsWith('[') && (process.env.NEXT_PUBLIC_BASE_URL || '').includes('margadeshaka.com')) {
+  throw new Error('Set company.grievanceOfficer.name before publishing the Sakha privacy page.');
+}
 
 /**
  * Sakha's own privacy policy, distinct from the corporate /privacy page.
@@ -100,10 +109,23 @@ export default function SakhaPrivacyPage() {
         To ask for a copy of your data, or with any privacy question, email{' '}
         <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
       </p>
+
+      <h2 data-reveal="up">Who we are and how to complain</h2>
       <p>
-        To make a complaint about your data, write to our Grievance Officer, at{' '}
-        <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
+        Sakha is provided by {company.legalNameTitleCase}, a company registered in India.
+        <br />
+        Registered office: {company.registeredOffice.full}
       </p>
+      <p>
+        To make a complaint about your data or about Sakha, write to our Grievance Officer:
+        <br />
+        {officer.name}, {officer.designation}
+        <br />
+        Email: <a href={`mailto:${officer.email}`}>{officer.email}</a>
+        <br />
+        Post: {company.legalNameTitleCase}, at the registered office above
+      </p>
+      <p>We acknowledge a complaint within 48 hours and aim to resolve it within one month.</p>
 
       <SakhaLegalNav current="privacy" />
     </LegalLayout>
