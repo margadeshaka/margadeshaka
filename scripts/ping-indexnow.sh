@@ -22,6 +22,7 @@ URLS=(
   "https://${HOST}/sakha/privacy/"
   "https://${HOST}/sakha/terms/"
   "https://${HOST}/sakha/delete-account/"
+  "https://${HOST}/sakha/safety/"
 )
 
 # Build the JSON payload.
