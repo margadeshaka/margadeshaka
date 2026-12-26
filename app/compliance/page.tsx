@@ -82,7 +82,7 @@ export default function CompliancePage() {
     <>
 
       <div
-        className="page-enter relative pb-20 cosmic-bg min-h-screen"
+        className="page-enter relative px-[24px] pb-20 cosmic-bg min-h-screen"
         style={{ paddingTop: 120 }}
       >
         <div className="container-narrow">
