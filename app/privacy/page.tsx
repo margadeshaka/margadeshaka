@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import LegalLayout from '../components/LegalLayout';
+import { company } from '../lib/company';
 import { pageMetadata } from '../lib/metadata';
 import { ROUTES } from '../lib/routes';
 
@@ -11,11 +13,15 @@ export const metadata: Metadata = pageMetadata(
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy Policy" path={ROUTES.privacy} lastUpdated="September 21, 2026">
+    <LegalLayout title="Privacy Policy" path={ROUTES.privacy} lastUpdated="December 2026">
       <p>
         Margadeshaka (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) respects your privacy. This policy describes
         what information we collect when you visit <a href="https://margadeshaka.com">margadeshaka.com</a> or
-        use our products (Sakha, Dronacharya), how we use it, and the choices you have.
+        use our products, how we use it, and the choices you have.
+      </p>
+      <p>
+        The Sakha app has its own privacy policy. For Sakha, the{' '}
+        <Link href={ROUTES.sakhaPrivacy}>Sakha Privacy Policy</Link> applies instead of this page.
       </p>
 
       <h2 data-reveal="up">1. Information We Collect</h2>
@@ -23,7 +29,6 @@ export default function PrivacyPage() {
       <h3>Information you provide directly</h3>
       <ul>
         <li><strong>Account information:</strong> name, email, and password when you sign up for our products.</li>
-        <li><strong>Wellness context</strong> (Sakha only): moods, reflections, and the topics that matter to you — used to personalize your guidance.</li>
         <li><strong>Conversations and feedback</strong> with our AI companions, used to provide the service and improve responses.</li>
       </ul>
 
@@ -39,7 +44,7 @@ export default function PrivacyPage() {
         <li>Provide, maintain, and improve our products.</li>
         <li>Personalize AI responses based on your emotional context, preferences, and feedback.</li>
         <li>Send important service notices (security, account, policy changes).</li>
-        <li>Detect and prevent fraud, abuse, and crisis situations (Sakha includes crisis-keyword detection that may trigger safety resources).</li>
+        <li>Detect and prevent fraud and abuse.</li>
       </ul>
 
       <h2 data-reveal="up">3. How We Share Information</h2>
@@ -63,7 +68,7 @@ export default function PrivacyPage() {
         <li>Access the personal data we hold about you.</li>
         <li>Correct or update inaccurate information.</li>
         <li>Delete your account and associated data.</li>
-        <li>Export your data in a portable format.</li>
+        <li>Ask for a copy of your data.</li>
         <li>Opt out of non-essential communications.</li>
       </ul>
       <p>
@@ -73,20 +78,21 @@ export default function PrivacyPage() {
       <h2 data-reveal="up">6. Data Retention</h2>
       <p>
         We retain your account and profile data for as long as your account is active. When you delete your
-        account, we delete personal data within 30 days, except where retention is required by law.
+        account, we delete your personal data from our live systems. Backup copies can remain for a time, and we
+        keep what the law requires us to keep.
       </p>
 
       <h2 data-reveal="up">7. Security</h2>
       <p>
         We use HTTPS everywhere, encrypted databases, JWT-based authentication, and rate limiting on sensitive
-        endpoints. No method is 100% secure, but we work to protect your data and will notify affected users of
-        any material breach within 72 hours.
+        endpoints. No method is 100% secure, but we work to protect your data. If a breach puts your data at
+        risk, we will tell the people affected without undue delay, as the law requires.
       </p>
 
       <h2 data-reveal="up">8. Children&apos;s Privacy</h2>
       <p>
-        Our products are not directed to children under 13 (or 16 in some jurisdictions). We do not knowingly
-        collect data from children. If you believe a child has provided us data, contact us and we will delete it.
+        Our website and products are not directed to children under 13 (or 16 in some jurisdictions). Some
+        products set a higher minimum age in their own terms. We do not knowingly collect data from children. If you believe a child has provided us data, contact us and we will delete it.
       </p>
 
       <h2 data-reveal="up">9. Changes to This Policy</h2>
@@ -99,7 +105,11 @@ export default function PrivacyPage() {
       <p>
         Questions or requests: <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>
       </p>
-      <p>Margadeshaka, India.</p>
+      <p>
+        {company.legalNameTitleCase}
+        <br />
+        Registered office: {company.registeredOffice.full}
+      </p>
     </LegalLayout>
   );
 }

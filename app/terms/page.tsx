@@ -75,8 +75,10 @@ export default function TermsPage() {
 
       <h2 data-reveal="up">8. Pricing and Payment</h2>
       <p>
-        Free tiers are available where indicated. Paid plans, when offered, will be billed per the pricing
-        page in-product. You can cancel paid plans at any time; refunds are at our discretion.
+        Free tiers are available where indicated. For a paid plan, the product shows the price and terms
+        before you pay. You can cancel a paid plan at any time. When you buy through the App Store or Google
+        Play, Apple or Google handles the payment and any refund under its own rules. This does not limit any
+        refund right the law gives you.
       </p>
 
       <h2 data-reveal="up">9. Termination</h2>
