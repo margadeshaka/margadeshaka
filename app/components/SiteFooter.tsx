@@ -46,7 +46,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="footer-col">
-          <h4>Products</h4>
+          <h2>Products</h2>
           <ul>
             <li>
               <SakhaCta>Sakha</SakhaCta>
@@ -60,7 +60,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="footer-col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <ul>
             <li>
               <Link href={ROUTES.blog}>Blog</Link>
@@ -78,7 +78,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="footer-col">
-          <h4>Legal</h4>
+          <h2>Legal</h2>
           <ul>
             <li>
               <Link href={ROUTES.privacy}>Privacy</Link>
@@ -131,7 +131,7 @@ export default function SiteFooter() {
             {company.cin}
           </span>
           {' · '}
-          <Link href={ROUTES.compliance} style={{ color: 'var(--brand-gold)' }}>
+          <Link href={ROUTES.compliance} style={{ color: 'var(--brand-gold)', textDecoration: 'underline' }}>
             View credentials →
           </Link>
         </p>

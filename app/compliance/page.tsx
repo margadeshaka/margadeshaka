@@ -3,14 +3,14 @@ import Link from 'next/link';
 import CredentialRow from '../components/CredentialRow';
 import SEOStructuredData from '../components/SEOStructuredData';
 import { company } from '../lib/company';
+import { pageMetadata } from '../lib/metadata';
 import { ROUTES } from '../lib/routes';
 
-export const metadata: Metadata = {
-  title: 'Compliance & Legal',
-  description:
-    'Margadeshaka AI Private Limited — corporate identity, DPIIT Startup India recognition, trademark, and registered office. CIN U85499PB2025PTC063772.',
-  alternates: { canonical: ROUTES.compliance },
-};
+export const metadata: Metadata = pageMetadata(
+  'Compliance & Legal',
+  'Margadeshaka AI Private Limited — corporate identity, DPIIT Startup India recognition, trademark, and registered office. CIN U85499PB2025PTC063772.',
+  ROUTES.compliance,
+);
 
 const ShieldIcon = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -82,7 +82,7 @@ export default function CompliancePage() {
     <>
 
       <div
-        className="page-enter relative pb-20 cosmic-bg min-h-screen"
+        className="page-enter relative px-[24px] pb-20 cosmic-bg min-h-screen"
         style={{ paddingTop: 120 }}
       >
         <div className="container-narrow">
@@ -202,7 +202,7 @@ export default function CompliancePage() {
                 href={c.dpiit.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm btn-wrap"
               >
                 Verify on {c.dpiit.verifyLabel} <ExternalIcon />
               </a>
@@ -212,7 +212,7 @@ export default function CompliancePage() {
 
           {/* Company identity */}
           <Section heading="Company identity" id="company" rd={1}>
-            <div className="glass-elevated" style={{ padding: '8px 28px' }}>
+            <dl className="glass-elevated" style={{ margin: 0, padding: '8px 28px' }}>
               <CredentialRow label="Legal name" value={c.legalNameTitleCase} />
               <CredentialRow label="Entity type" value={c.entityType} />
               <CredentialRow label="Jurisdiction" value={c.jurisdiction} />
@@ -220,7 +220,7 @@ export default function CompliancePage() {
               <CredentialRow label="CIN" value={c.cin} mono note="Public record" />
               <CredentialRow label="PAN" value={c.pan} mono note="Public record" />
               <CredentialRow label="TAN" value={c.tan} mono note="Public record" />
-            </div>
+            </dl>
             <div className="flex flex-wrap gap-2.5 mt-5">
               <a
                 href={c.incorporationCertUrl}
@@ -234,7 +234,7 @@ export default function CompliancePage() {
                 href={c.mcaVerifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm btn-wrap"
               >
                 {/* Reads the label from company.ts, which already held the
                     handoff-matching text and was going unused. */}
@@ -245,10 +245,10 @@ export default function CompliancePage() {
 
           {/* Trademark */}
           <Section heading="Trademark" id="trademark" rd={2}>
-            <div className="glass" style={{ padding: '8px 28px' }}>
+            <dl className="glass" style={{ margin: 0, padding: '8px 28px' }}>
               <CredentialRow label="Mark" value={`${c.trademark.mark}${c.trademark.symbol}`} />
               <CredentialRow label="Status" value={c.trademark.statusHuman} />
-            </div>
+            </dl>
             <p
               className="mt-4 text-[14px] text-white/60"
               style={{ lineHeight: 1.65 }}
@@ -261,7 +261,7 @@ export default function CompliancePage() {
 
           {/* Registered office */}
           <Section heading="Registered office" id="address" rd={3}>
-            <div className="glass" style={{ padding: 32 }}>
+            <div className="glass p-[20px] min-[360px]:p-[32px]">
               <address
                 className="not-italic text-white/85"
                 style={{ lineHeight: 1.8, fontSize: 16 }}
@@ -286,7 +286,7 @@ export default function CompliancePage() {
                   >
                     General enquiries
                   </div>
-                  <a href={`mailto:${c.contact.email}`} className="text-brand-gold hover:text-brand-gold-light">
+                  <a href={`mailto:${c.contact.email}`} className="text-brand-gold hover:text-brand-gold-light break-words">
                     {c.contact.email}
                   </a>
                 </div>
@@ -297,7 +297,7 @@ export default function CompliancePage() {
                   >
                     Security disclosure
                   </div>
-                  <a href={`mailto:${c.contact.securityEmail}`} className="text-brand-gold hover:text-brand-gold-light">
+                  <a href={`mailto:${c.contact.securityEmail}`} className="text-brand-gold hover:text-brand-gold-light break-words">
                     {c.contact.securityEmail}
                   </a>
                 </div>
