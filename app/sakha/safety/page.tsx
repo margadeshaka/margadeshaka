@@ -7,7 +7,7 @@ import { ROUTES } from '../../lib/routes';
 
 export const metadata: Metadata = pageMetadata(
   'How Sakha Responds to Crisis Messages',
-  'What Sakha, the AI wellness companion app by Margadeshaka, does when a message suggests suicide or self-harm, the helplines it shows, and its limits.',
+  'What Sakha, the AI wellness companion app by Margadeshaka, does when a message suggests suicide or self-harm, crisis helplines, and the limits of the check.',
   ROUTES.sakhaSafety,
 );
 
@@ -16,7 +16,10 @@ export const metadata: Metadata = pageMetadata(
  * production server does today (sakha-backend-py: app/safety, app/chat/resources.py,
  * app/deps/crisis_precheck.py, the safety block of the chat prompt). The helpline
  * rows must match DEFAULT_CRISIS_RESOURCES in app/chat/resources.py: change both
- * together. Wording needs the founder's approval before this page is published.
+ * together.
+ *
+ * Two lines are held back until Sakha 2.0 is public on iPhone: reporting a reply in the
+ * app, and that the app itself shows every helpline below.
  */
 export default function SakhaSafetyPage() {
   return (
@@ -34,20 +37,20 @@ export default function SakhaSafetyPage() {
       <h2 data-reveal="up">How Sakha checks messages</h2>
       <p>
         Our server checks the messages you send for words and phrases about suicide or self-harm, in English,
-        Hindi and Hinglish. The check runs before any AI reads the message. It uses fixed rules that people
-        wrote and reviewed. An AI does not make this decision.
+        Hindi and Hinglish. The check runs before any AI reads the message. It uses fixed rules. An AI does not
+        make this decision.
       </p>
 
       <h2 data-reveal="up">What happens when a message is flagged</h2>
       <ul>
         <li>Sakha does not pass the message to the AI for an ordinary reply.</li>
-        <li>Sakha shows a fixed reply with crisis helplines that you can call or text.</li>
+        <li>Sakha shows a fixed reply with crisis helplines.</li>
         <li>
           The helplines are free to see. They do not depend on a subscription, a free trial or a message limit.
         </li>
       </ul>
 
-      <h2 data-reveal="up">The helplines Sakha shows</h2>
+      <h2 data-reveal="up">Crisis helplines</h2>
       <ul>
         <li>
           <strong>India: Tele-MANAS</strong>, <a href="tel:14416" className="whitespace-nowrap">14416</a> or{' '}
@@ -98,8 +101,8 @@ export default function SakhaSafetyPage() {
 
       <h2 data-reveal="up">Tell us about a problem</h2>
       <p>
-        If Sakha missed a crisis message, showed a wrong helpline or gave a harmful reply, report the reply in
-        the app or email <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
+        If Sakha missed a crisis message, showed a wrong helpline or gave a harmful reply, email{' '}
+        <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
       </p>
 
       <SakhaLegalNav current="safety" />
