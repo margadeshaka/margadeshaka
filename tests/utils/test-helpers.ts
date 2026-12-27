@@ -4,51 +4,13 @@ export class TestHelpers {
   constructor(private page: Page) {}
 
   /**
-   * Wait for page to be fully loaded with all animations settled
+   * Wait for the page's content and fonts. Doesn't wait for animations to stop:
+   * the hero orb floats forever.
    */
   async waitForPageReady(): Promise<void> {
-    await this.page.waitForLoadState('networkidle');
-    
-    // Wait for React hydration to complete
-    await this.page.waitForTimeout(2000);
-    
-    // Wait for key elements that indicate the page is ready
-    try {
-      await this.page.waitForSelector('img[alt="Sudarshan Chakra"], canvas', { timeout: 10000 });
-    } catch (error) {
-      console.log('Key elements not found within timeout, continuing...');
-    }
-    
-    // Wait for any running animations to complete
-    await this.page.waitForFunction(() => {
-      const animatingElements = document.querySelectorAll('[style*="animation"], [class*="animate"]');
-      return Array.from(animatingElements).every(el => {
-        const computedStyle = getComputedStyle(el);
-        return computedStyle.animationPlayState === 'paused' || 
-               computedStyle.animationPlayState === 'finished' ||
-               !computedStyle.animationName ||
-               computedStyle.animationName === 'none';
-      });
-    }, { timeout: 5000 }).catch(() => {
-      // If animation detection fails, just wait a bit more
-      console.log('Animation detection failed, proceeding with fixed delay');
-    });
-    
-    await this.page.waitForTimeout(500); // Final buffer
-  }
-
-  /**
-   * Scroll to a specific chakra point by index
-   */
-  async scrollToChakraPoint(index: number): Promise<void> {
-    const viewportHeight = this.page.viewportSize()!.height;
-    const targetScrollY = index * viewportHeight;
-    
-    await this.page.evaluate((scrollY) => {
-      window.scrollTo({ top: scrollY, behavior: 'smooth' });
-    }, targetScrollY);
-    
-    await this.page.waitForTimeout(1000); // Wait for scroll to complete
+    await this.page.waitForLoadState('load');
+    await this.page.locator('main h1').first().waitFor({ state: 'visible' });
+    await this.page.evaluate(() => document.fonts.ready.then(() => undefined));
   }
 
   /**
@@ -223,18 +185,8 @@ export class TestHelpers {
  * Common test data and constants
  */
 export const TEST_DATA = {
-  CHAKRA_POINTS: [
-    { id: '1', title: '✨ What is Margadeshaka AI?' },
-    { id: '2', title: '💡 Our Mission' },
-    { id: '3', title: '🌿 What Makes It Different' },
-    { id: '4', title: '🔮 Built for Clarity, Not Control' },
-    { id: '5', title: '👤 Who It\'s For' },
-    { id: '6', title: '❤️ What You Can Expect' },
-    { id: '7', title: '🌱 Why It Matters' },
-    { id: '8', title: '🚀 Begin the Journey' }
-  ],
-  
   VIEWPORTS: {
+    MOBILE_SMALL: { width: 320, height: 568 },
     MOBILE: { width: 375, height: 812 },
     TABLET: { width: 768, height: 1024 },
     DESKTOP: { width: 1920, height: 1080 },

@@ -1,57 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { sakhaStore } from '../lib/company';
 import { SAKHA_OPEN_EVENT } from '../lib/sakha';
-import { Apple, GooglePlay } from './icons';
+import SakhaStoreBadges from './SakhaStoreBadges';
 
 /**
  * Sakha download modal, ported from the handoff (shared.jsx: SakhaStoreModal).
  * Opens on the `sakha:open` event that openSakha() dispatches when there is no
  * live store listing for the visitor's platform.
  */
-function StoreBadge({
-  href,
-  icon,
-  kicker,
-  name,
-  variant,
-}: {
-  href: string;
-  icon: React.ReactNode;
-  kicker: string;
-  name: string;
-  /** 'play' sets the caps-and-tracking kicker Google's badge uses. */
-  variant?: 'play';
-}) {
-  const live = !!href;
-  const inner = (
-    <>
-      <span className="store-badge-icon">{icon}</span>
-      <span className="store-badge-text">
-        <span className="store-badge-kicker">{live ? kicker : 'Coming soon to'}</span>
-        <span className="store-badge-name">{name}</span>
-      </span>
-    </>
-  );
-  // The variant only styles the live badge; `is-soon` keeps the handoff's look.
-  const cls = ['store-badge', variant === 'play' && 'store-badge--play']
-    .filter(Boolean)
-    .join(' ');
-  if (!live) {
-    return (
-      <span className="store-badge is-soon" aria-disabled="true">
-        {inner}
-      </span>
-    );
-  }
-  return (
-    <a className={cls} href={href} target="_blank" rel="noopener noreferrer">
-      {inner}
-    </a>
-  );
-}
-
 export default function SakhaStoreModal() {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -126,21 +83,7 @@ export default function SakhaStoreModal() {
         <p className="sakha-modal-sub">
           Sakha is your thoughtful companion, always in your pocket. Choose your store to download.
         </p>
-        <div className="sakha-modal-badges">
-          <StoreBadge
-            href={sakhaStore.appStore}
-            icon={<Apple />}
-            kicker="Download on the"
-            name="App Store"
-          />
-          <StoreBadge
-            href={sakhaStore.playStore}
-            icon={<GooglePlay />}
-            kicker="Get it on"
-            name="Google Play"
-            variant="play"
-          />
-        </div>
+        <SakhaStoreBadges />
       </div>
     </div>
   );

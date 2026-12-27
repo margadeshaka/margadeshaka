@@ -1,111 +1,123 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { TestHelpers, TEST_DATA } from './utils/test-helpers';
+
+const HOME_SECTIONS = ['hero', 'products', 'team', 'contact'];
+
+/**
+ * Text and controls that stick out past the screen or past the padding of the
+ * box they sit in. `document.scrollWidth` can't catch this: the body is
+ * `overflow-x: hidden`, so anything too wide is silently cut off instead.
+ */
+async function findOverflow(page: Page, selector: string): Promise<string[]> {
+  return page.locator(selector).evaluateAll((elements) =>
+    elements.flatMap((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0) return [];
+      let box = el.parentElement!;
+      while (getComputedStyle(box).display.startsWith('inline')) box = box.parentElement!;
+      const style = getComputedStyle(box);
+      const edge = Math.min(
+        window.innerWidth,
+        box.getBoundingClientRect().right -
+          parseFloat(style.paddingRight) -
+          parseFloat(style.borderRightWidth)
+      );
+      const over = rect.right - edge;
+      const name = el.getAttribute('aria-label') || el.textContent?.trim();
+      return over > 0.5 ? [`"${name}" is ${over.toFixed(1)}px too wide`] : [];
+    })
+  );
+}
 
 test.describe('Smoke Tests - Critical Functionality', () => {
   test('should load homepage successfully', async ({ page }) => {
-    const helper = new TestHelpers(page);
-    
-    // Capture any console errors
-    const errors = await helper.captureConsoleErrors();
-    
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-    
-    // Wait for React hydration and content to load
-    await page.waitForTimeout(3000);
-    
-    // Basic page load assertions
-    await expect(page).toHaveTitle(/Margadeshaka/i);
-    
-    // Wait for critical elements to appear after client-side rendering
-    const chakraImage = page.locator('img[alt="Margadeshaka — interactive chakra animation"]');
-    await expect(chakraImage).toBeVisible({ timeout: 10000 });
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
 
-    const cosmicBackground = page.locator('canvas');
-    await expect(cosmicBackground).toBeVisible({ timeout: 10000 });
-    
-    // No critical JavaScript errors
-    const criticalErrors = errors.filter(error => 
-      error.includes('Uncaught') || error.includes('TypeError')
-    );
-    expect(criticalErrors.length).toBe(0);
+    await page.goto('/');
+    await new TestHelpers(page).waitForPageReady();
+
+    await expect(page).toHaveTitle(/Margadeshaka/i);
+    await expect(page.locator('#hero h1')).toBeVisible();
+    await expect(page.locator('#hero .logo-orb--hero')).toBeVisible();
+    for (const id of HOME_SECTIONS) {
+      await expect(page.locator(`section#${id}`)).toHaveCount(1);
+    }
+    await expect(page.getByRole('contentinfo')).toHaveCount(1);
+
+    expect(errors).toEqual([]);
   });
 
-  test('should be responsive across all device sizes', async ({ page }) => {
-    const helper = new TestHelpers(page);
-    
-    for (const [deviceName, viewport] of Object.entries(TEST_DATA.VIEWPORTS)) {
+  for (const [deviceName, viewport] of Object.entries(TEST_DATA.VIEWPORTS)) {
+    test(`should fit the screen on ${deviceName} (${viewport.width}px)`, async ({ page }) => {
+      const helper = new TestHelpers(page);
       await page.setViewportSize(viewport);
+
       await page.goto('/');
       await helper.waitForPageReady();
-      
-      // Critical elements should remain visible
-      const chakraImage = page.locator('img[alt="Margadeshaka — interactive chakra animation"]');
-      await expect(chakraImage).toBeVisible();
-      
-      // No horizontal overflow
-      const bodyWidth = await page.evaluate(() => document.body.scrollWidth);
-      expect(bodyWidth).toBeLessThanOrEqual(viewport.width);
-      
-      console.log(`✓ ${deviceName} (${viewport.width}x${viewport.height}) - OK`);
-    }
-  });
+      await expect(page.locator('#hero h1')).toBeVisible();
+      expect(await findOverflow(page, '.navbar-inner > *, .navbar-actions > *')).toEqual([]);
 
-  test('should handle navigation through all chakra points', async ({ page }) => {
-    const helper = new TestHelpers(page);
-    
+      // Long button labels and email addresses make this the tightest page.
+      await page.goto('/compliance/');
+      await helper.waitForPageReady();
+      expect(await findOverflow(page, '.navbar-actions > *, main a, main dd')).toEqual([]);
+    });
+  }
+
+  test('should reach every home section from the navigation', async ({ page }) => {
     await page.goto('/');
-    await helper.waitForPageReady();
-    
-    // Navigate through each chakra point
-    for (let i = 0; i < TEST_DATA.CHAKRA_POINTS.length; i++) {
-      await helper.scrollToChakraPoint(i);
-      
-      // Verify we can reach each section
-      const section = page.locator(`#section-${i + 1}`);
-      await expect(section).toBeVisible();
-      
-      console.log(`✓ Chakra point ${i + 1} - Accessible`);
+    await new TestHelpers(page).waitForPageReady();
+
+    const toggle = page.locator('.navbar-toggle');
+    const isMobile = await toggle.isVisible();
+    const links = page.locator(isMobile ? '#mobile-menu' : '.navbar-links');
+
+    for (const [label, id] of [['Products', 'products'], ['Team', 'team'], ['Contact', 'contact'], ['Home', 'hero']]) {
+      if (isMobile) await toggle.click();
+      await links.getByRole('link', { name: label, exact: true }).click();
+      await expect(page.locator(`section#${id}`)).toBeInViewport();
+      // The bar highlights the section that the scroll settled on.
+      await expect(
+        links.getByRole('link', { name: label, exact: true, includeHidden: true })
+      ).toHaveClass(/active/);
     }
   });
 
   test('should meet basic performance requirements', async ({ page }) => {
     const helper = new TestHelpers(page);
-    const startTime = Date.now();
-    
+
     await page.goto('/');
     await helper.waitForPageReady();
-    
-    const loadTime = Date.now() - startTime;
+    // The browser can record these a moment after the load event fires.
+    await page.waitForFunction(
+      () =>
+        (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming).loadEventEnd > 0 &&
+        performance.getEntriesByName('first-contentful-paint').length > 0
+    );
     const metrics = await helper.getPerformanceMetrics();
-    
-    // Basic performance assertions
-    expect(loadTime).toBeLessThan(TEST_DATA.PERFORMANCE_THRESHOLDS.LOAD_TIME);
+
+    // From the browser's own timings, so the test's waits don't count.
+    expect(metrics.loadTime).toBeGreaterThan(0);
+    expect(metrics.loadTime).toBeLessThan(TEST_DATA.PERFORMANCE_THRESHOLDS.LOAD_TIME);
+    expect(metrics.firstContentfulPaint).toBeGreaterThan(0);
     expect(metrics.firstContentfulPaint).toBeLessThan(TEST_DATA.PERFORMANCE_THRESHOLDS.FCP);
-    
-    console.log(`✓ Load Time: ${loadTime}ms`);
-    console.log(`✓ FCP: ${metrics.firstContentfulPaint}ms`);
   });
 
-  test('should not have critical accessibility violations', async ({ page }) => {
-    const helper = new TestHelpers(page);
-    
+  test('should have the basic accessibility landmarks', async ({ page }) => {
     await page.goto('/');
-    await helper.waitForPageReady();
-    
-    // Basic accessibility checks
-    const chakraImage = page.locator('img[alt="Margadeshaka — interactive chakra animation"]');
-    await expect(chakraImage).toHaveAttribute('alt');
-    
-    // Page should have a title
-    const title = await page.title();
-    expect(title.length).toBeGreaterThan(0);
-    
-    // Should support keyboard navigation
-    await page.keyboard.press('Tab');
-    const focusedElement = page.locator(':focus');
-    expect(await focusedElement.count()).toBeGreaterThan(0);
-    
-    console.log('✓ Basic accessibility checks passed');
+    await new TestHelpers(page).waitForPageReady();
+
+    await expect(page.locator('html')).toHaveAttribute('lang', /^en/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
+    await expect(page.locator('img:not([alt])')).toHaveCount(0);
+
+    // The skip link takes keyboard focus and points at the main content.
+    const skipLink = page.locator('.skip-link');
+    await skipLink.focus();
+    await expect(skipLink).toBeFocused();
+    await expect(skipLink).toHaveAttribute('href', '#main');
+    await expect(page.locator('main#main')).toHaveCount(1);
   });
 });
