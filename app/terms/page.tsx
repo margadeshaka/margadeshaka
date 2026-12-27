@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service" path={ROUTES.terms} lastUpdated="May 7, 2026">
+    <LegalLayout title="Terms of Service" path={ROUTES.terms} lastUpdated="December 27, 2026">
       <p>
         These terms govern your use of <a href="https://margadeshaka.com">margadeshaka.com</a> and our
         products (Sakha and Dronacharya). By using any of these services, you agree to these terms.

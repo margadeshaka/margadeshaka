@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy Policy" path={ROUTES.privacy} lastUpdated="December 2026">
+    <LegalLayout title="Privacy Policy" path={ROUTES.privacy} lastUpdated="December 27, 2026">
       <p>
         Margadeshaka (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) respects your privacy. This policy describes
         what information we collect when you visit <a href="https://margadeshaka.com">margadeshaka.com</a> or
