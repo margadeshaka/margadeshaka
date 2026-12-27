@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import LegalLayout from '../../components/LegalLayout';
 import SakhaLegalNav from '../../components/SakhaLegalNav';
+import { company } from '../../lib/company';
 import { pageMetadata } from '../../lib/metadata';
 import { ROUTES } from '../../lib/routes';
 
@@ -9,6 +10,14 @@ export const metadata: Metadata = pageMetadata(
   "Privacy policy for Sakha, the AI wellness companion app by Margadeshaka: what we collect, how it's used, and your choices.",
   ROUTES.sakhaPrivacy,
 );
+
+const officer = company.grievanceOfficer;
+
+// The officer's name is a placeholder until the founder gives it. Staging may show
+// the placeholder; a production build must not.
+if (officer.name.startsWith('[') && (process.env.NEXT_PUBLIC_BASE_URL || '').includes('margadeshaka.com')) {
+  throw new Error('Set company.grievanceOfficer.name before publishing the Sakha privacy page.');
+}
 
 /**
  * Sakha's own privacy policy, distinct from the corporate /privacy page.
@@ -20,12 +29,12 @@ export const metadata: Metadata = pageMetadata(
  */
 export default function SakhaPrivacyPage() {
   return (
-    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="December 24, 2026">
+    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="December 27, 2026">
       <p>
         Sakha is a wellness companion app by Margadeshaka. It is not a medical or mental health service, and it
         does not replace professional care. You need an account to chat with Sakha.
       </p>
-      <p className="text-white/55 text-sm">First published: June 2026. Last updated: 24 December 2026.</p>
+      <p className="text-white/55 text-sm">First published: June 2026. Last updated: 27 December 2026.</p>
 
       <h2 data-reveal="up">What we collect</h2>
       <ul>
@@ -43,7 +52,7 @@ export default function SakhaPrivacyPage() {
         <li>mood check-ins and your ratings or answers to feedback questions</li>
         <li>when each chat took place, and a short title for it</li>
         <li>memories Sakha saves from what you say, which can include a short quote</li>
-        <li>themes and patterns Sakha picks up from your chats</li>
+        <li>themes, goals and emotional patterns Sakha picks up from your chats</li>
         <li>usage records that contain no message text</li>
       </ul>
 
@@ -84,13 +93,14 @@ export default function SakhaPrivacyPage() {
         You can turn memory off, or tell Sakha to forget a memory. Forgetting a memory, or replacing it with a
         newer one, erases its old text from our server, though backup copies can remain for a time. Memories
         forgotten before 23 December 2026 are hidden, but their text remains until you delete your account.
-        Forgetting every memory does not clear the themes and patterns Sakha has picked up from your chats.
+        Turning memory off stops new themes, goals and patterns. Forgetting every memory does not clear the ones
+        Sakha has already picked up from your chats; deleting your account does.
       </p>
 
       <h2 data-reveal="up">Deleting your data</h2>
       <p>
-        You can delete your account in the app. This removes your profile, chat records and memories from our
-        server. Backup copies, and reports you sent us, can remain after that. We keep a record that the account
+        You can delete your account in the app. This removes your profile, chat records, memories,
+        themes, goals and patterns from our server. Backup copies, and reports you sent us, can remain after that. We keep a record that the account
         was deleted, and usage records that contain no message text. In app versions before 2.0, deleting a single
         chat may not remove its record from our server.
       </p>
@@ -100,10 +110,23 @@ export default function SakhaPrivacyPage() {
         To ask for a copy of your data, or with any privacy question, email{' '}
         <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
       </p>
+
+      <h2 data-reveal="up">Who we are and how to complain</h2>
       <p>
-        To make a complaint about your data, write to our Grievance Officer, at{' '}
-        <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
+        Sakha is provided by {company.legalNameTitleCase}, a company registered in India.
+        <br />
+        Registered office: {company.registeredOffice.full}
       </p>
+      <p>
+        To make a complaint about your data or about Sakha, write to our Grievance Officer:
+        <br />
+        {officer.name}, {officer.designation}
+        <br />
+        Email: <a href={`mailto:${officer.email}`}>{officer.email}</a>
+        <br />
+        Post: {company.legalNameTitleCase}, at the registered office above
+      </p>
+      <p>We acknowledge a complaint within 48 hours and aim to resolve it within one month.</p>
 
       <SakhaLegalNav current="privacy" />
     </LegalLayout>
