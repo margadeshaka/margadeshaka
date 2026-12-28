@@ -92,7 +92,7 @@ export default function SakhaTermsPage() {
         Grievance Officer: Hitesh Gupta. Email:{' '}
         <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
       </p>
-      <p>We acknowledge a complaint within 48 hours and aim to resolve it within one month.</p>
+      <p>We acknowledge a complaint within 48 hours and resolve it within one month of receiving it.</p>
 
       <SakhaLegalNav current="terms" />
     </LegalLayout>
