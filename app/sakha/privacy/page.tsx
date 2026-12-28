@@ -29,12 +29,12 @@ if (officer.name.startsWith('[') && (process.env.NEXT_PUBLIC_BASE_URL || '').inc
  */
 export default function SakhaPrivacyPage() {
   return (
-    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="December 27, 2026">
+    <LegalLayout title="Sakha Privacy Policy" path={ROUTES.sakhaPrivacy} lastUpdated="December 28, 2026">
       <p>
         Sakha is a wellness companion app by Margadeshaka. It is not a medical or mental health service, and it
         does not replace professional care. You need an account to chat with Sakha.
       </p>
-      <p className="text-white/55 text-sm">First published: June 2026. Last updated: 27 December 2026.</p>
+      <p className="text-white/55 text-sm">First published: June 2026. Last updated: 28 December 2026.</p>
 
       <h2 data-reveal="up">What we collect</h2>
       <ul>
@@ -126,7 +126,7 @@ export default function SakhaPrivacyPage() {
         <br />
         Post: {company.legalNameTitleCase}, at the registered office above
       </p>
-      <p>We acknowledge a complaint within 48 hours and aim to resolve it within one month.</p>
+      <p>We resolve a complaint within one month of receiving it.</p>
 
       <SakhaLegalNav current="privacy" />
     </LegalLayout>
