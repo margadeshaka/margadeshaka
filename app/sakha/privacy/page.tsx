@@ -126,7 +126,7 @@ export default function SakhaPrivacyPage() {
         <br />
         Post: {company.legalNameTitleCase}, at the registered office above
       </p>
-      <p>We resolve a complaint within one month of receiving it.</p>
+      <p>We acknowledge a complaint within 48 hours and resolve it within one month of receiving it.</p>
 
       <SakhaLegalNav current="privacy" />
     </LegalLayout>
