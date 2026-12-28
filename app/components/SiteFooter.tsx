@@ -99,6 +99,9 @@ export default function SiteFooter() {
             <li>
               <Link href={ROUTES.sakhaDeleteAccount}>Delete Sakha Account</Link>
             </li>
+            <li>
+              <Link href={ROUTES.sakhaSafety}>Sakha Crisis Messages</Link>
+            </li>
             <li style={{ paddingTop: 6 }}>
               <a href={`mailto:${company.contact.email}`} style={{ wordBreak: 'break-all' }}>
                 {company.contact.email}
