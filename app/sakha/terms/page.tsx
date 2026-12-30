@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata(
  */
 export default function SakhaTermsPage() {
   return (
-    <LegalLayout title="Sakha Terms of Service" path={ROUTES.sakhaTerms} lastUpdated="January 2027">
+    <LegalLayout title="Sakha Terms of Service" path={ROUTES.sakhaTerms} lastUpdated="December 31, 2026">
       <h2 data-reveal="up">1. Who we are</h2>
       <p>Sakha is provided by Margadeshaka AI Private Limited, a company in India (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By using Sakha you agree to these Terms. If you don&apos;t agree, please don&apos;t use it. For Sakha, these Terms apply over our general website terms where the two differ.</p>
 
