@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata(
  */
 export default function SakhaDeleteAccountPage() {
   return (
-    <LegalLayout title="Delete Your Sakha Account" path={ROUTES.sakhaDeleteAccount} lastUpdated="September 25, 2026">
+    <LegalLayout title="Delete Your Sakha Account" path={ROUTES.sakhaDeleteAccount} lastUpdated="December 30, 2026">
       <p>
         This page explains how to permanently delete your account and data from{' '}
         <strong>Sakha — AI Wellness Companion</strong>, the mobile app by Margadeshaka AI Private Limited, and what
@@ -72,7 +72,7 @@ export default function SakhaDeleteAccountPage() {
           Memories Sakha has extracted about you, and the knowledge graph of facts inferred from your
           conversations
         </li>
-        <li>Feedback you gave us, including anything you typed in free text</li>
+        <li>Our database copy of the feedback and reports you sent us, including anything you typed</li>
         <li>Birth-chart and other astrology-related data (charts, synastry, transits, dashas, muhurtas)</li>
         <li>Mood entries, goals, and self-guided exercise history</li>
         <li>Your personalization profile, achievements, usage stats, and in-app notifications</li>
@@ -97,6 +97,12 @@ export default function SakhaDeleteAccountPage() {
           <strong>An anonymised deletion record.</strong> We keep a record that an account with a given ID was
           deleted and how many items were removed from each category, with no name or email attached, so we can
           demonstrate that the deletion happened.
+        </li>
+        <li>
+          <strong>Reports and feedback in our tracking tool.</strong> A copy of what you send us is also kept in
+          Linear, the tool we use to track reports. Deleting your account does not delete that copy. It holds what
+          you wrote, your user ID, your device details and your email if you gave it. To ask us to remove it,
+          email <a href="mailto:contact@margadeshaka.com">contact@margadeshaka.com</a>.
         </li>
         <li>Anything we are legally required to retain, such as under applicable tax or accounting law.</li>
       </ul>
