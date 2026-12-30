@@ -45,8 +45,28 @@ export default function SakhaTermsPage() {
       <h2 data-reveal="up">9. Our content</h2>
       <p>The Sakha app, name, logo and software belong to us. You may use the app for your own personal use.</p>
 
-      <h2 data-reveal="up">10. Price</h2>
-      <p>Sakha is currently free. If we add paid plans, we will show the price and terms before you pay anything.</p>
+      <h2 data-reveal="up">10. Subscriptions</h2>
+      <p>
+        Your first 30 days with Sakha are free. After that, you need a Sakha Premium subscription to send new
+        messages. You can still read and erase your past chapters and memories, and crisis helplines never need a
+        subscription.
+      </p>
+      <p>
+        Sakha Premium is a monthly subscription: ₹499 in India. In other countries the App Store or Google Play
+        shows the price in your currency before you pay. If the App Store offers you a free trial, you pay nothing
+        until it ends.
+      </p>
+      <p>
+        Payment goes through your Apple Account or your Google Play account. The subscription renews every month
+        until you cancel. Cancel in your App Store or Google Play subscriptions before the renewal. On the App
+        Store, cancel at least 24 hours before a renewal or the end of a free trial. You keep access until the end
+        of the period you paid for. Deleting the app or your Sakha account does not cancel it.
+      </p>
+      <p>
+        Apple or Google Play handles payments and refunds under its own rules. This does not limit any refund right
+        the law gives you.
+      </p>
+      <p>If the price changes, you will be told before you are charged the new price.</p>
 
       <h2 data-reveal="up">11. Ending your use</h2>
       <p>You can stop at any time and delete your account in the app. We may limit or close an account that breaks these Terms or puts others at risk.</p>
